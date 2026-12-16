@@ -15,3 +15,5 @@ out = main / 'jniLibs/arm64-v8a'
 out.mkdir(parents=True, exist_ok=True)
 subprocess.check_call([f'{ndk}/toolchains/llvm/prebuilt/linux-x86_64/bin/aarch64-linux-android24-clang',
     '-shared', '-fPIC', '-O2', '-Wl,-z,max-page-size=16384', 'native/rigid.c', '-o', str(out / 'librigid.so')])
+g = pathlib.Path('android/app/build.gradle.kts')
+g.write_text(g.read_text().replace('flutter.ndkVersion', '"27.0.12077973"'))
